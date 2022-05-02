@@ -87,3 +87,38 @@ git push  --recurse-submodules=on-demand
 ```
 
 Hurray!
+
+## Use Cmake to build the ScienceTools
+
+The Fermitools has moved to using CMAKE for its build system. When paired with conda for
+dependency package management this provides robust and well-supported system for
+cross-compliling the tools on differing host and target systems.
+
+The build process is split into two steps. **Generation** is similar to a `configure` step;
+The host system is polled for needed attributes, programs, and libraries and a Makefile
+system is created. The **Build** stage then executes the generated Makefile system to
+compile all the Fermitools targets.
+
+Assuming your dependencies are installed and system compilers are all in the local
+`$PATH` you can generate a build system by executing the following command from within
+the ScienceTools directory:
+
+```bash
+cmake -S . \
+-B RelWithDebInfo \
+-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+-DCMAKE_INSTALL_PREFIX="" 
+```
+
+This locates needed dependencies and prepares a release build with debug symbols
+in the 'RelWithDebInfo' directory. To compile the system now run:
+
+```bash
+cmake --build RelWithDebInfo --parallel
+```
+
+Optionally you can install the tools in your `CMAKE_INSTALL_PREFIX` with
+
+```bash
+cmake --build RelWithDebInfo --parallel --target=install
+```
