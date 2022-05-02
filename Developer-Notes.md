@@ -25,6 +25,10 @@ Re-attach the heads:
 git submodule foreach 'git checkout cmake-update ||:'
 ```
 
+Pull and merge any upstream changes, this is probably more useful later on.
+```
+git submodule update --remote --merge
+```
 
 ## Create a conda development environment 
 
