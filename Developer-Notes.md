@@ -86,6 +86,12 @@ git commit -am "Add modelEditor"
 git push  --recurse-submodules=on-demand
 ```
 
+## Develop in a submodule
+
+To publish commits in a submodule and have it tracked by the Sciencetools you need to add and push the commit in the submodule, then `cd` to Sciencetools and commit and push the new changes there too. This way, Sciencetools knows that it needs the submodule to track the new SHA, rather than the old one that it's already tracking. A `git status` in Sciencetools will let you know if your submodule changes are out-of-sync with what the Sciencetools is meant to track.
+
+If you do not commit and push new tracking changes for Sciencetools submodules, later `git clone` attempts to pull the tools won't track your changes, even if they're on your target branch. To learn more about git submodule see here: `https://git-scm.com/book/en/v2/Git-Tools-Submodules`
+
 Hurray!
 
 ## Use Cmake to build the ScienceTools
