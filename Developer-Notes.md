@@ -1,4 +1,4 @@
-# Development suite for local Sciencetools Builds.
+# Local ScienceTools Build Guide for Developers.
 
 Here I will document my steps to prepare a development evironment for the Sciencetools with an eye towards releasing a new version of the conda Fermitools package.
 
