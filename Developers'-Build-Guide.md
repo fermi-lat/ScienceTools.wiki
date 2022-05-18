@@ -1,4 +1,4 @@
-# Local ScienceTools Build Guide for Developers.
+# Local ScienceTools Build Guide for Developers
 
 Here I will document my steps to prepare a development evironment for the Sciencetools with an eye towards releasing a new version of the conda Fermitools package.
 
@@ -34,7 +34,7 @@ git submodule update --remote --merge
 
 Note: It is possible to update the Sciencetools repo to use the git ssh protocol by default for submodules for all users. Please do not commit such a change. It will prevent future users who do not have their git ssh keys set up from cloning the submodules. This also holds for the CI pipeline.
 
-## Create a conda development environment, Install required dependencies
+## Create a conda development environment & Install required dependencies
 
 With a fully set up conda installation you can install the needed development dependencies
 for your operating system from the provided conda environment files in `ScienceTools/environments/`.
@@ -118,7 +118,7 @@ You can install the tools in your `CMAKE_INSTALL_PREFIX` with
 cmake --build RelWithDebInfo --parallel --target=install
 ```
 
-## Run and Test the tools Locally
+## Run and Test the tools locally
 
 The Fermitools relies on a properly setup shell environment to populate needed path
 information for certain directories, like CALDB. In a conda build this is handled by the `activate`
