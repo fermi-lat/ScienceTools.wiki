@@ -4,25 +4,27 @@ Here I will document my steps to prepare a development evironment for the Scienc
 
 ## Check out the code and submodules
 
+This meta-package of the user-facing Fermi ScienceTools employs git submodules to link
+to component packages. A git submodule is another git repository which is linked to by
+this repository. To also fetch these submodules on clone run:
+
 `git clone --recurse-submodules -j8 git@github.com:fermi-lat/ScienceTools.git`
 
 The `--recurse-submodules -j8` flag tells git to also get the attached submodules and do so in parallel with 8 jobs. The repo url `git@github.com:fermi-lat/ScienceTools.git` uses an ssh protocol checkout which requires you as a developer to setup ssh keys with github in advance.
 
-## Update the submodules
+If you have cloned the top level repo already you can also grab all the submodule repositories with this command from within the ScienceTools directory:
+`git submodule update --init .`
 
-Submodules defined here are checked out as detached HEAD repositories under `ScienceTools/src/` To reattach their heads efficiently:
+## Further Update the submodules
+
+Submodules defined here are checked out as detached HEAD repositories under `ScienceTools/src/`, To reattach their heads efficiently, cd to ScienceTools and execute:
 ```
-cd ScienceTools
+git submodule foreach 'git checkout master ||:'
 ```
 
-Use the ssh git protocol:
+To make the submodules all use the ssh git protocol:
 ```
 git submodule foreach 'git remote -v set-url origin git@github.com:fermi-lat/$(basename $(pwd)).git ||:'
-```
-
-Re-attach the heads:
-```
-git submodule foreach 'git checkout cmake-update ||:'
 ```
 
 Pull and merge any upstream changes, this is probably more useful later on.
@@ -30,20 +32,86 @@ Pull and merge any upstream changes, this is probably more useful later on.
 git submodule update --remote --merge
 ```
 
-## Create a conda development environment 
+Note: It is possible to update the git submodules in Sciencetools to use the git ssh protocol by default for all users. Please do not do this. It will prevent future users who do not have their git ssh keys set up from cloning the submodules. This also holds for the CI pipeline.
 
-With a fully set up conda environment you can install the needed build-time dependencies
-from the provided conda environment file in `environments/fermitools-build.yml`
+## Create a conda development environment, Install required dependencies
+
+With a fully set up conda installation you can install the needed development dependencies
+for your operating system from the provided conda environment files in `ScienceTools/environments/`.
+
+For example on linux:
 
 ```bash
-conda env create -n fermi-build -f environments/fermitools-build.yml
-conda activate fermi-build
+conda env create -n fermi-dev -f environments/fermitools-develop-linux.yml
+conda activate fermi-dev
 ```
 
-You may want to add and use the conda compilers package.
+<details>
+<summary> Build-only dependencies. </summary>
+System specific environment files also exist for just building the tools, but neither
+running nor testing them once built.
+
+```bash
+conda env create -n fermi-build -f environments/fermitools-build-linux-x86.yml
+conda activate fermi-build
+```
+</details>
+
+<details>
+<summary> Generating dependency environment files. </summary>
+A new environment file candidate can be created from the command line. I say candidate
+because the YAML needs to me modified to actually be installable. You need to remove
+the 'prefix:' seciton and probably add a '-fermi' to the channel list.
 
 ``` bash
-conda install -n fermi-build -c conda-forge compilers
+conda env export -n fermi-build --from-history >  environments/fermitools-build.yml
+```
+</details>
+
+
+## CMake Build
+
+The Fermitools has moved to using CMAKE for its build system. When paired with conda for
+dependency package management this provides robust and well-supported system for
+cross-compiling the tools on differing host and target systems.
+
+The build process is split into two steps. **Generation** is similar to a `configure` step;
+The host system is polled for needed attributes, programs, and libraries and a Makefile
+system is created. The **Build** stage then executes the generated Makefile system to
+compile all the Fermitools targets.
+
+Assuming your dependencies are installed and system compilers are all in the local
+`$PATH` you can generate a build system by executing the following command from within
+the ScienceTools directory:
+
+```bash
+cmake -S . \
+-B RelWithDebInfo \
+-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+-DCMAKE_INSTALL_PREFIX="" 
+```
+
+<details>
+<summary> Other useful CMake flags. </summary>
+TODO: Flesh out useful flags.
+
+ - `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`: output a compile_commands.json file in the build tree. Useful for [LSP](https://en.wikipedia.org/wiki/Language_Server_Protocol) programs like [clangd](https://clangd.llvm.org/).
+ - `--graphviz "<dir/prefix_string>"`: generate `dot` files plotting the dependency graphs of the CMake targets.
+ - [Sanitizer flags](https://gist.github.com/jlblancoc/44be9d4d466f0a973b1f3808a8e56782).
+ - `-G Ninja` Use the Ninja build system, or [some other build system generator](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html).
+</details>
+
+This locates needed dependencies and prepares a release build with debug symbols
+in the 'RelWithDebInfo' directory. To compile the system now run:
+
+```bash
+cmake --build RelWithDebInfo --parallel
+```
+
+Optionally you can install the tools in your `CMAKE_INSTALL_PREFIX` with
+
+```bash
+cmake --build RelWithDebInfo --parallel --target=install
 ```
 
 
@@ -93,38 +161,3 @@ To publish commits in a submodule and have it tracked by the Sciencetools you ne
 If you do not commit and push new tracking changes for Sciencetools submodules, later `git clone` attempts to pull the tools won't track your changes, even if they're on your target branch. To learn more about git submodule see here: `https://git-scm.com/book/en/v2/Git-Tools-Submodules`
 
 Hurray!
-
-## Use Cmake to build the ScienceTools
-
-The Fermitools has moved to using CMAKE for its build system. When paired with conda for
-dependency package management this provides robust and well-supported system for
-cross-compliling the tools on differing host and target systems.
-
-The build process is split into two steps. **Generation** is similar to a `configure` step;
-The host system is polled for needed attributes, programs, and libraries and a Makefile
-system is created. The **Build** stage then executes the generated Makefile system to
-compile all the Fermitools targets.
-
-Assuming your dependencies are installed and system compilers are all in the local
-`$PATH` you can generate a build system by executing the following command from within
-the ScienceTools directory:
-
-```bash
-cmake -S . \
--B RelWithDebInfo \
--DCMAKE_BUILD_TYPE=RelWithDebInfo \
--DCMAKE_INSTALL_PREFIX="" 
-```
-
-This locates needed dependencies and prepares a release build with debug symbols
-in the 'RelWithDebInfo' directory. To compile the system now run:
-
-```bash
-cmake --build RelWithDebInfo --parallel
-```
-
-Optionally you can install the tools in your `CMAKE_INSTALL_PREFIX` with
-
-```bash
-cmake --build RelWithDebInfo --parallel --target=install
-```
