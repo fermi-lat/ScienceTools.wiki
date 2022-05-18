@@ -88,8 +88,12 @@ the ScienceTools directory:
 cmake -S . \
 -B RelWithDebInfo \
 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
--DCMAKE_INSTALL_PREFIX="" 
+-DCMAKE_INSTALL_PREFIX="</install/destination/path>" \
+-DCMAKE_PREFIX_PATH="</dependency/search/path/>"
 ```
+
+If your `CMAKE_INSTALL_PREFIX` is the location of your dependencies you can optionally
+exclude `CMAKE_PREFIX_PATH`. I recommend specifying `-DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX`.
 
 <details>
 <summary> Other useful CMake flags. </summary>
@@ -102,18 +106,41 @@ TODO: Flesh out useful flags.
 </details>
 
 This locates needed dependencies and prepares a release build with debug symbols
-in the 'RelWithDebInfo' directory. To compile the system now run:
+in the 'RelWithDebInfo' directory. To compile the tools now run:
 
 ```bash
 cmake --build RelWithDebInfo --parallel
 ```
 
-Optionally you can install the tools in your `CMAKE_INSTALL_PREFIX` with
+You can install the tools in your `CMAKE_INSTALL_PREFIX` with
 
 ```bash
 cmake --build RelWithDebInfo --parallel --target=install
 ```
 
+## Run and Test the tools Locally
+
+The Fermitools relies on a properly setup shell environment to populate needed path
+information for certain directories, like CALDB. In a conda build this is handled by the `activate`
+function, but as a developer working locally you can instead source the provided
+`scripts/activate.sh`. Simply source that file with the argument for your build
+directory like so:
+
+```bash
+source scripts/activate.sh RelWithDebInfo
+```
+
+This populates your environment with variables determined relative to your `CMAKE_INSTALL_PREFIX`, including `PATH`
+
+You can now run your compiled code!
+
+## Develop in a submodule
+
+To publish commits in a submodule and have it tracked by the Sciencetools you need to add the commit and push it in the submodule, then `cd` to ScienceTools and commit and push the new changes there too. This way, ScienceTools knows that it needs the submodule to track the new SHA, rather than the old one that it's already tracking. A `git status` in ScienceTools will let you know if your submodule changes are out-of-sync with what the ScienceTools is meant to track.
+
+If you do not commit and push new tracking changes for ScienceTools submodules, later `git clone` attempts to pull the tools won't track your changes, even if they're on your target branch. To learn more about git submodule see here: `https://git-scm.com/book/en/v2/Git-Tools-Submodules`
+
+Hurray!
 
 ## Add a new submodule package
 
@@ -135,7 +162,6 @@ Next we edit modelEditor and push some commits.
 <git commit stuff>
 ```
 
-
 Make the local git protocoal ssh and push the new branch back to github.
 ```
 git remote -v set-url origin git@github.com:fermi-lat/modelEditor.git
@@ -153,11 +179,3 @@ Now let's push all the submodule changes and our top-level changes to ScienceToo
 git commit -am "Add modelEditor"
 git push  --recurse-submodules=on-demand
 ```
-
-## Develop in a submodule
-
-To publish commits in a submodule and have it tracked by the Sciencetools you need to add and push the commit in the submodule, then `cd` to Sciencetools and commit and push the new changes there too. This way, Sciencetools knows that it needs the submodule to track the new SHA, rather than the old one that it's already tracking. A `git status` in Sciencetools will let you know if your submodule changes are out-of-sync with what the Sciencetools is meant to track.
-
-If you do not commit and push new tracking changes for Sciencetools submodules, later `git clone` attempts to pull the tools won't track your changes, even if they're on your target branch. To learn more about git submodule see here: `https://git-scm.com/book/en/v2/Git-Tools-Submodules`
-
-Hurray!
