@@ -29,7 +29,7 @@ git submodule foreach 'git remote -v set-url origin git@github.com:fermi-lat/$(b
 
 Pull and merge any upstream changes, this is probably more useful later on.
 ```
-git submodule update --remote --merge
+git submodule update --remote --merge --init
 ```
 
 Note: It is possible to update the Sciencetools repo to use the git ssh protocol by default for submodules for all users. Please do not commit such a change. It will prevent future users who do not have their git ssh keys set up from cloning the submodules. This also holds for the CI pipeline.
