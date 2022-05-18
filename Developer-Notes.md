@@ -45,6 +45,16 @@ For example on linux:
 conda env create -n fermi-dev -f environments/fermitools-develop-linux.yml
 conda activate fermi-dev
 ```
+<details>
+<summary> Caveat for pyenv virtualenv. </summary>
+It's possible to run `conda` from within a pyenv virtual environment and still compile the fermitools. However the CMake path resolver has difficulty with multiple levels of virtual environment activation, such as having both a pyenv virtualenv and a conda env active simultaneously. This can be overcome by only using the pyenv virtualenv feature. In this case the environment creation and activation steps are as follows.
+
+```bash
+pyenv activate miniconda3-latest
+conda env create -n fermi-dev -f environments/fermitools-develop-linux.yml
+pyenv activate miniconda3-latest/envs/fermi-dev
+```
+</details>
 
 <details>
 <summary> Build-only dependencies. </summary>
