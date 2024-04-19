@@ -53,6 +53,7 @@ It's possible to run `conda` from within a pyenv virtual environment and still c
 pyenv activate miniconda3-latest
 conda env create -n fermi-dev -f environments/fermitools-develop-linux.yml
 pyenv activate miniconda3-latest/envs/fermi-dev
+conda activate fermi-dev
 ```
 </details>
 
