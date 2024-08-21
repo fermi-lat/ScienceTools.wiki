@@ -190,3 +190,25 @@ Now let's push all the submodule changes and our top-level changes to ScienceToo
 git commit -am "Add modelEditor"
 git push  --recurse-submodules=on-demand
 ```
+
+## CMake Error: Could NOT find Python3 (missing: Python3_NumPy_INCLUDE_DIRS NumPy) (found suitable version "3.12.5", minimum required is "3.7")
+
+This annoying issue crops up sometimes with conda not reading implicit values in the environment correctly. 
+
+One way to fix it is to manually set the numpy and python paths with the following cmake options.
+
+`-DPython3_NumPy_INCLUDE_DIRS=$(python -c "import numpy; print(numpy.get_include())")`
+`-DPython3_EXECUTABLE=$(which python)`
+
+so a full command might look like
+
+```bash
+$ cmake -S . \                                                                                                                                                                                                    
+-B Release \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX \
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+-DPython3_NumPy_INCLUDE_DIRS=$(python -c "import numpy; print(numpy.get_include())") \
+-DPython3_EXECUTABLE=$(which python) \
+-G Ninja
+```
