@@ -1,4 +1,4 @@
-The current version of the Fermitools is **2.5.0** released on **12/18/2025**.
+The current version of the Fermitools is **2.5.1** released on **12/18/2025**.
 
 As part of a major development cycle overhaul undertaken by the [FSSC](https://fermi.gsfc.nasa.gov/ssc/) and the [LAT team](https://glast.sites.stanford.edu/) at [SLAC](https://slac.stanford.edu/) the Fermitools (formally ScienceTools) are now distributed via the [Conda](https://docs.conda.io/) package management system.  This decision was made to improve the user experience by allowing Conda to handle the installation and setup of third-party dependencies thereby greatly reducing the library mismatch and version incompatibility errors that make up a significant percentage of technical bug reports.  Migrating to Conda also simplifies the Fermitools release process and allows users to update the tools via a simple update command as opposed to re-installing the entire package.  Fermitools via Conda will facilitate a quicker software patch/release cycle and a smoother user experience.
 
