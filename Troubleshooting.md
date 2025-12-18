@@ -70,6 +70,9 @@ That is because many of the pulsar tools have been deprecated and removed from t
   ```
 * If you get an error like `<path>/envs/fermi/lib/tcl8.6/init.tcl: version conflict for package "Tcl": have 8.6.6, need exactly 8.6.12`, the workaround is to edit the init.cl file to change the `package require` line to the version it says you have.  You could also just comment this line out.  If you try again, it will probably complain about the Tk version in the `tk.tcl` file. You'll need to make the same edit to that file. 
 
+## gtexpcube2
+[Likelihood issue #138](https://github.com/fermi-lat/Likelihood/issues/138) has been addressed in Fermitools version 2.5.0 with a short-term fix. The input parameter evtype must now be specified by the user when calling the tool due to a bug identified in the tool's automatic event type selection from the input counts map file. This will be patched fully in the next release but until then users should take care to select the appropriate evtype for their analysis when using this tool.
+
 ## Other Messages or Errors
 
 ### Caught St13runtime_error at the top level: RoiCuts::sortCuts:
