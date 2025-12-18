@@ -1,6 +1,6 @@
 # Local ScienceTools Build Guide for Developers
 
-Here I will document my steps to prepare a development evironment for the Sciencetools with an eye towards releasing a new version of the conda Fermitools package.
+This page provides developer guidance for building and testing the ScienceTools locally.  Developers are expected to be at least familiar with concepts related to git submodules and the cmake build system. 
 
 ## Check out the code and submodules
 
@@ -46,6 +46,12 @@ conda env create -n fermi-dev -f environments/fermitools-develop-linux.yml
 conda activate fermi-dev
 ```
 <details>
+
+**MacOS:** If you are building the Fermitools on a MacOS machine you will need to install llvm via Homebrew if you have not already done so with the command
+```bash
+brew install llvm
+```
+
 <summary> Caveat for pyenv virtualenv. </summary>
 It's possible to run `conda` from within a pyenv virtual environment and still compile the fermitools. However the CMake path resolver has difficulty with multiple levels of virtual environment activation, such as having both a pyenv virtualenv and a conda env active simultaneously. This can be overcome by only using the pyenv virtualenv feature. In this case the environment creation and activation steps are as follows.
 
@@ -99,6 +105,7 @@ the ScienceTools directory:
 cmake -S . \
 -B RelWithDebInfo \
 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+-DCMAKE_TOOLCHAIN_FILE=cmake/<os>-toolchain.cmake \
 -DCMAKE_INSTALL_PREFIX="</install/destination/path>" \
 -DCMAKE_PREFIX_PATH="</dependency/search/path/>"
 ```
