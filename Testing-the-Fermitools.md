@@ -75,10 +75,12 @@ The FSSC's unit testing scripts have been incorporated into their own package av
 
 **Note:** The scripts will generate a large number of testing products so it is HIGHLY RECOMMENDED you run them from an empty directory created as a testing workspace.  Otherwise you may end up polluting your working directory.  
 
-The four testing scripts you can call are:
+The 2 testing scripts you can call are:
 
 `ST-unit-test` <br/>
 `ST-AGN-thread-test-Unbinned` <br/>
+
+**Latest version of these tests are currently under ScienceTools/recipe/tests/ but will be moved to fermitools-test-scripts soon.**
 
 The AGN thread tests use to take a long time, but have been updated so they can be ran inside the CI/CD under 30 minutes. 
 
