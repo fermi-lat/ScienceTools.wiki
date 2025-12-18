@@ -1,6 +1,65 @@
 
 The release of each version of the Fermitools will be announced on the fermi-soft mailing list. Please see the [FSSC's instructions](https://fermi.gsfc.nasa.gov/ssc/library/newsletter/) on subscribing to it and other Fermi mailing lists that may be of interest. 
 
+## 2.5.0 (2025-12-18) ##
+
+An updated version (2.5.0) of the Fermitools is now available.  A large number of changes have been made focusing on resolving issues with dependencies, internal tool testing and validation, and resolving outstanding issues.  These changes include packaging a set of external dependencies with the tools for improved build and installation performance, a range of bug fixes and enhancements to backend code, and a complete overhaul of the FSSC build system.  
+
+### Updates and Build System Improvements
+- The FSSC now distributes the compiled dependency libraries within the Fermitools.  These no longer need to be added via package manager when installing the tools:
+  - clhep
+  - cppunit
+  - f2c
+  - fftw
+  - gsl
+  - healpix_cxx
+  - wcslib
+  - xercesc
+- The FSSC completely overhauled the Fermitools build and validation pipeline and has switched over to a Github Actions based system from Azure.  This has provided the following enhancements:  
+  - Fermitools build and upload time is over twice as fast.
+  - Automated test coverage has greatly increased and now incorporates additional testing based on the FSSC analysis threads.
+  - Fermipy compatibility testing has been incorporated into the FSSC build and validation pipeline.
+  - Maintenance required for the pipeline has been greatly decreased by streamlining the structure.
+- Documentation has been moved to https://github.com/fermi-lat/ScienceTools/wiki. The old wiki associated with the Fermitools-Conda repository will no longer be updated and should be used only for legacy builds.
+- **The following tools have been deprecated:**
+  - gtophase
+  - gtpphase
+  - gtephem
+  
+### Bug Fixes
+- [SolarSystemTools #5](https://github.com/fermi-lat/SolarSystemTools/issues/5) resolved.  The issue where gtltcubesun would throw a segmentation fault when calculating a moving target livetime cube on linux-based machines has been fixed.
+- [Likelihood #81](https://github.com/fermi-lat/Likelihood/issues/81) has been confirmed as resolved and closed.
+- [Likelihood #127](https://github.com/fermi-lat/Likelihood/issues/137) has been confirmed as resolved and closed.
+- [Likelihood #138](https://github.com/fermi-lat/Likelihood/issues/138) has been addressed with a short-term fix.  The input parameter `evtype` must now be specified by the user when calling the tool due to a bug identified in the tool's automatic event type selection from the input counts map file.  This will be patched fully in the next release.  **Users should take care to select the appropriate evtype for their analysis when using this tool.**
+- [Fermitools-conda #162](https://github.com/fermi-lat/Likelihood/issues/162) resolved and ST_version.py now reports correct versioning information.
+
+### Additional Notes
+The following issues have now been closed due to either being superseded, fixed with interim OS/third party dependency updates, or were found to be no longer applicable to the current codebase.  If you believe an issue to be closed in error **please check the issue for linked superseding issues** and, if there are none, reopen the issue and contact the FSSC:
+  - [astro #4](https://github.com/fermi-lat/astro/issues/4)
+  - [astro #5](https://github.com/fermi-lat/astro/issues/5)
+  - [ci #14](https://github.com/fermi-lat/ci/issues/14)
+  - [Fermitools-conda #56](https://github.com/fermi-lat/Fermitools-conda/issues/56)
+  - [Fermitools-conda #137](https://github.com/fermi-lat/Fermitools-conda/issues/137) 
+  - [Fermitools-conda #158](https://github.com/fermi-lat/Fermitools-conda/issues/158)
+  - [Fermitools-conda #163](https://github.com/fermi-lat/Fermitools-conda/issues/163)
+  - [Fermitools-conda #168](https://github.com/fermi-lat/Fermitools-conda/issues/168)
+  - [fermitools-fhelp #2](https://github.com/fermi-lat/fermitools-fhelp/issues/2)
+  - [Likelihood #32](https://github.com/fermi-lat/Likelihood/issues/32)
+  - [Likelihood #54](https://github.com/fermi-lat/Likelihood/issues/54)
+  - [Likelihood #65](https://github.com/fermi-lat/Likelihood/issues/65)
+  - [Likelihood #68](https://github.com/fermi-lat/Likelihood/issues/68)
+  - [Likelihood #95](https://github.com/fermi-lat/Likelihood/issues/95)
+  - [Likelihood #106](https://github.com/fermi-lat/Likelihood/issues/106)
+  - [Likelihood #111](https://github.com/fermi-lat/Likelihood/issues/111)
+  - [Likelihood #126](https://github.com/fermi-lat/Likelihood/issues/126)
+  - [modelEditor #6](https://github.com/fermi-lat/modelEditor/issues/6)
+  - [orbitSim #4](https://github.com/fermi-lat/orbitSim/issues/4)
+  - [orbitSim #5](https://github.com/fermi-lat/orbitSim/issues/5)
+  - [orbitSim #6](https://github.com/fermi-lat/orbitSim/issues/6)
+  - [ScienceTools #14](https://github.com/fermi-lat/ScienceTools/issues/14)
+  - [ScienceTools #15](https://github.com/fermi-lat/ScienceTools/issues/15)
+  - [st_stream #3](https://github.com/fermi-lat/st_stream/issues/3)
+
 ## 2.4.0 (2025-04-21) ##
 
 An updated version (2.4.0) of the Fermitools is now available.  Improvements focus on resolving issues with outdated dependencies and improving compatibility (e.g., Astropy).  This release also includes a range of bug fixes, enhancements to backend code, and updates to the build system. 
