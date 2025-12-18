@@ -31,7 +31,7 @@ An updated version (2.5.0) of the Fermitools is now available.  A large number o
 - [Likelihood #81](https://github.com/fermi-lat/Likelihood/issues/81) has been confirmed as resolved and closed.
 - [Likelihood #127](https://github.com/fermi-lat/Likelihood/issues/137) has been confirmed as resolved and closed.
 - [Likelihood #138](https://github.com/fermi-lat/Likelihood/issues/138) has been addressed with a short-term fix.  The input parameter `evtype` must now be specified by the user when calling the tool due to a bug identified in the tool's automatic event type selection from the input counts map file.  This will be patched fully in the next release.  **Users should take care to select the appropriate evtype for their analysis when using this tool.**
-- [Fermitools-conda #162](https://github.com/fermi-lat/Likelihood/issues/162) resolved and ST_version.py now reports correct versioning information.
+- [Fermitools-conda #162](https://github.com/fermi-lat/Fermitools-conda/issues/162) resolved and ST_version.py now reports correct versioning information.
 
 ### Additional Notes
 The following issues have now been closed due to either being superseded, fixed with interim OS/third party dependency updates, or were found to be no longer applicable to the current codebase.  If you believe an issue to be closed in error **please check the issue for linked superseding issues** and, if there are none, reopen the issue and contact the FSSC:
