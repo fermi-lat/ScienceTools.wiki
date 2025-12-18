@@ -55,7 +55,7 @@ This message can happen when activating the tools in csh/tcsh environments.  It 
 
 ## Pulsar Tools
 
-* You get the message that the pulsar tools, like gtpsearch or gtpspec, are not found or installed. 
+* You get the message that the pulsar tools, like gtpsearch, gtpspec, gtophase, gtpphase, and gtephem are not found or installed. 
 That is because many of the pulsar tools have been deprecated and removed from the Fermitools.  They were not being used by the pulsar community and have not really had anyone to support them for a while.  The pulsar community instead uses tools like [tempo2](https://www.atnf.csiro.au/research/pulsar/tempo2/) or [PRESTO](https://www.cv.nrao.edu/~sransom/presto/).  Please look into using those tools for pulsar analysis. 
 
 ## ModelEditor
