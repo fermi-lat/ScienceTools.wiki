@@ -1,6 +1,10 @@
 
 The release of each version of the Fermitools will be announced on the fermi-soft mailing list. Please see the [FSSC's instructions](https://fermi.gsfc.nasa.gov/ssc/library/newsletter/) on subscribing to it and other Fermi mailing lists that may be of interest. 
 
+## 2.5.1 (2025-12-18) ##
+
+Patch of 2.5.0 to include an update to the gtexpcube2 fhelp file that was not included in the previous release.
+
 ## 2.5.0 (2025-12-18) ##
 
 An updated version (2.5.0) of the Fermitools is now available.  A large number of changes have been made focusing on resolving issues with dependencies, internal tool testing and validation, and resolving outstanding issues.  These changes include packaging a set of external dependencies with the tools for improved build and installation performance, a range of bug fixes and enhancements to backend code, and a complete overhaul of the FSSC build system.  
