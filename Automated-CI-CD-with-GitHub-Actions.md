@@ -24,6 +24,13 @@ The CI/CD consists of the following components:
       https://docs.conda.io/projects/conda-build/en/stable/concepts/recipe.html
 * Slack channel: Fermi-LAT/#fermitools-pipeline
 * Uses the following existing actions: 
+  * actions/checkout@v4 : checkout code from Github
+  * conda-incubator/setup-miniconda@v3 : Install conda in os runner
+  * uibcdf/action-build-and-upload-conda-packages@main : Build Fermitools as a conda package
+  * EnricoMi/publish-unit-test-result-action/linux@v2 : Handle test result reporting on GitHub Dashboard for Linux.
+  * EnricoMi/publish-unit-test-result-action/macos@v2 : Handle test result reporting on GitHub Dashboard for macOS.
+  * slackapi/slack-github-action@v2.1.1 :               Sent final status to our Slack portal.
+  
 
 # Prepare Dependencies
 
@@ -50,3 +57,8 @@ Multiple testing workflows exist based on the build label (dev,rc,main):
 * rc/main: 
   * testing-conda-st-unit.yml: Same version as dev label
   * testing-conda-fermipy.yml: Downloads the latest Fermipy and runs the internal tests for that package.
+
+GitHub Setting, Action Environments:
+* Actions secrets and variables
+  * Repository variables
+    * BUILD_LABEL : rc
