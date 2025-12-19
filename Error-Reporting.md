@@ -26,7 +26,7 @@ When reporting errors, please include the following information:
 
 | **Tracker** | **Tools** |
 |--------------|---------------|
-| [Fermitools-conda](https://github.com/fermi-lat/Fermitools-conda/issues ) | General Fermitools Issues |
+| [Fermitools-conda](https://github.com/fermi-lat/ScienceTools/issues ) | General Fermitools Issues |
 | [Likelihood](https://github.com/fermi-lat/Likelihood/issues) | gtbkg gtdiffrsp gtexpcube2 gtexpmap gtfindsrc gtlike gtltcube gtltsum gtmodel gtpsf gtsrcmaps gtsrcprob gttsmap |
 | [SolarSystemTools](https://github.com/fermi-lat/SolarSystemTools/issues) | gtexphpsun gtltcubesun gtltsumsun gtsuntemp|
 |[pyBurstAnalysisGUI](https://github.com/fermi-lat/pyBurstAnalysisGUI/issues)|gtburst|
