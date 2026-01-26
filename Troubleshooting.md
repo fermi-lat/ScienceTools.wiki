@@ -5,6 +5,14 @@ You should also check that you have the latest release of the tools (you can do 
 
 If you still can't find a solution, please see [Error Reporting](https://github.com/fermi-lat/ScienceTools-conda-recipe/wiki/Error-Reporting).
 
+## Installing with HEASOFT
+Some users have reported errors when attempting to install the Fermitools into an environment that already contains the conda distributed version of HEASARC's heasoft package.  This seems to be related to an issue with conda/mamba's package dependency resolution.  
+
+If you wish to have both the Fermitools and the heasoft package in the same conda environment, you must either install them together when creating the environment, for example:
+`conda create --name fermi-ftools -c https://heasarc.gsfc.nasa.gov/FTP/software/conda/ -c conda-forge -c fermi fermitools heasoft`
+Or create the environment containing the Fermitools _first_, then install heasoft into it.
+Installing heasoft first will increase the likelihood of Unsatisfiable Requirements errors when attempting to install the Fermitools.
+
 ## Python Setup
 * Make sure that Anaconda or Miniconda Python is the python you are using (you can verify this via the `which python` command)/verify that your Anaconda or Miniconda installation is in your PATH.
 * In order to use Jupyter Notebooks you will need to install the `nb_conda` package via conda install, i.e., `conda install nb_conda`
