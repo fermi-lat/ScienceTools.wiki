@@ -9,7 +9,9 @@ If you still can't find a solution, please see [Error Reporting](https://github.
 Some users have reported errors when attempting to install the Fermitools into an environment that already contains the conda distributed version of HEASARC's heasoft package.  This seems to be related to an issue with conda/mamba's package dependency resolution.  
 
 If you wish to have both the Fermitools and the heasoft package in the same conda environment, you must either install them together when creating the environment, for example:
+
 `conda create --name fermi-ftools -c https://heasarc.gsfc.nasa.gov/FTP/software/conda/ -c conda-forge -c fermi fermitools heasoft`
+
 Or create the environment containing the Fermitools _first_, then install heasoft into it.
 Installing heasoft first will increase the likelihood of Unsatisfiable Requirements errors when attempting to install the Fermitools.
 
