@@ -23,18 +23,33 @@ This is general outline of the plans for the Fermitools.
     * Remove [ROOT](https://root.cern.ch/) from the standard tools.
     * Will reduce installation issues and speed up build process.
     * Add native ARM builds for Apple silicon (e.g., M1) processors
-* 2022 Q3 Patch release
+* 2025 Q2 Fermitools release 2.4.0
+    * Updated python and astropy versions
+    * Updated build pipeline
+    * Removed pkgconfig dependency 
+    * Various bug fixes
+    * Build Pipeline Updated
+* 2025 Q4 Fermitools release 2.5.0/2.5.1
+    * Vast majority of dependencies vendored
+    * Build pipeline completely overhauled
+    * Documentation updated and migrated to new wiki
+    * Large number of bug fixes
+    * [Full list of changes](https://github.com/fermi-lat/ScienceTools/wiki/Release-Notes)
+* 2026 Q2 Fermitools Patch Release ****Planned****
+    * Xerces-c eliminated, replaced with RapidXML
+    * cfitsio vendored
+    * Implementation of Likelihood memory usage tests
+    * Various bug fixes
  
 # Long term changes
 
-These are ideas that should be done but may take a long time.  They could be worked on in parallel with the releases or scheduled for a specific future release. 
+The FSSC has committed to a series of backend and frontend Fermitools projects to better optimize developer hours and increase ease of use.  The issue tracking system has been cleaned up and an ongoing process of issue assignment/prioritization/internal Github Project generation has been implemented to more efficiently track issues and drive development based on user feedback.  
 
-* Rearchitect the tools to remove abstraction layers.
-* Improve execution speed in likelihood and other tools.
-* Improve unit tests
-    * Separate flyweight and integration tests. Improve reporting.
-    * Possibly use some of the analysis threads that have been converted to python notebooks.
-* Support alternate distribution mechanisms, e.g., pip, brew, apt-get, etc.
-* Improve/fix gtorbsim. 
+Vendoring of the vast majority of the Fermitools' third-party dependencies has been completed and in the near-term full vendoring of all major outstanding dependencies should be complete.  The only outstanding packages that remain are cfitsio and xerces-c - development has already been completed on the vendoring of cfitsio and xerces-c will be rendered moot by its replacement with rapidxml.  
+
+Additional major projects the FSSC is targeting for 2026/2027 include:
+    * Support for package managers beyond Conda (starting with Homebrew and possibly pip)
+    * Continuing with overhauling and expanding the tools' test coverage
+    * Continuing to increase build automation through improvements to the Fermitools CI/CD pipeline, including automation of Fermibottle generation
 
 
