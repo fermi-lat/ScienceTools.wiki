@@ -48,8 +48,8 @@ The FSSC has committed to a series of backend and frontend Fermitools projects t
 Vendoring of the vast majority of the Fermitools' third-party dependencies has been completed and in the near-term full vendoring of all major outstanding dependencies should be complete.  The only outstanding packages that remain are cfitsio and xerces-c - development has already been completed on the vendoring of cfitsio and xerces-c will be rendered moot by its replacement with rapidxml.  
 
 Additional major projects the FSSC is targeting for 2026/2027 include:
-    * Support for package managers beyond Conda (starting with Homebrew and possibly pip)
-    * Continuing with overhauling and expanding the tools' test coverage
-    * Continuing to increase build automation through improvements to the Fermitools CI/CD pipeline, including automation of Fermibottle generation
+* Support for package managers beyond Conda (starting with Homebrew and possibly pip)
+* Continuing with overhauling and expanding the tools' test coverage
+* Continuing to increase build automation through improvements to the Fermitools CI/CD pipeline, including automation of Fermibottle generation
 
 
