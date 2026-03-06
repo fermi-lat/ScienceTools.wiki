@@ -35,7 +35,7 @@ This is general outline of the plans for the Fermitools.
     * Documentation updated and migrated to new wiki
     * Large number of bug fixes
     * [Full list of changes](https://github.com/fermi-lat/ScienceTools/wiki/Release-Notes)
-* 2026 Q2 Fermitools Patch Release ****Planned****
+* 2026 Q2 Fermitools Patch Release ****(Planned)****
     * Xerces-c eliminated, replaced with RapidXML
     * cfitsio vendored
     * Implementation of Likelihood memory usage tests
