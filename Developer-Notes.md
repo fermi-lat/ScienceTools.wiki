@@ -4,7 +4,7 @@ This page provides developer guidance for building and testing the ScienceTools 
 
 ## Code and Code standard
 
-The Fermitools are primarily written in C++.  Currently all code must be compliant with the **C++17** standard.
+The Fermitools are primarily written in C++.  Currently all code must be compliant with the **C++17 standard**.
 In order to make changes to the code, fork the relevant repository, make your changes, and open a Pull Request to merge the code back into the codebase.  Assign @jasercion as a reviewer - once the code is reviewed and approved the PR will be merged.
 
 ## Check out the code and submodules
