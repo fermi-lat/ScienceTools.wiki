@@ -2,6 +2,11 @@
 
 This page provides developer guidance for building and testing the ScienceTools locally.  Developers are expected to be at least familiar with concepts related to git submodules and the cmake build system. 
 
+## Code and Code standard
+
+The Fermitools are primarily written in C++.  Currently all code must be compliant with the **C++17** standard.
+In order to make changes to the code, fork the relevant repository, make your changes, and open a Pull Request to merge the code back into the codebase.  Assign @jasercion as a reviewer - once the code is reviewed and approved the PR will be merged.
+
 ## Check out the code and submodules
 
 This meta-package of the user-facing Fermi ScienceTools employs git submodules to link
