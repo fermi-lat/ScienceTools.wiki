@@ -230,28 +230,33 @@ To update the commit associated with a specific submodule within the Fermitools,
 
 __From a branch__
 
-```git clone -b <branch name> --recurse-submodules git@github.com:fermi-lat/ScienceTools
+```
+git clone -b <branch name> --recurse-submodules git@github.com:fermi-lat/ScienceTools
 ```
 
 __From master__
 
-```git clone --recurse-submodules git@github.com:fermi-lat/ScienceTools
+```
+git clone --recurse-submodules git@github.com:fermi-lat/ScienceTools
 ```
 
 Once the ScienceTools repository is fully checked out, navigate to the subdirectory that contains the submodule that you want to update and run a `git fetch` command to update git information for the submodule locally:
 
-```cd ScienceTools/src/<submodule>
+```
+cd ScienceTools/src/<submodule>
 git fetch
 ```
 
 Next, check out the specific commit you want to pin the submodule to.  **Note:** Submodules _must_ be pinned to a commit hash.
 
-```git checkout <commit hash>
+```
+git checkout <commit hash>
 ```
 
 Finally, add a commit at the top level of the ScienceTools repository that updates the pinning and push that back to the remote GitHub repository:
 
-```cd ../../
+```
+cd ../../
 git commit -m 'update submodule pinning for <submodule>' src/<submodule> 
 git push
 ```
