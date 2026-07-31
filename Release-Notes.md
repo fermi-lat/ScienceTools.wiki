@@ -1,6 +1,8 @@
 
 The release of each version of the Fermitools will be announced on the fermi-soft mailing list. Please see the [FSSC's instructions](https://fermi.gsfc.nasa.gov/ssc/library/newsletter/) on subscribing to it and other Fermi mailing lists that may be of interest. 
 
+
+
 ## 2.5.2 (2026-07-29) ##
 
 An updated version (2.5.2) of the Fermitools is now available.  This update includes a number of user reported bug fixes and several backend library updates and changes.  These changes include the removal of the Xerces-C XML parsing interface and its replacement with the header-only rapidXML interface, moving from python 3.11 to 3.12, and a range of bug fixes reported by users as well as FSSC team members.
