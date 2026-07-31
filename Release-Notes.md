@@ -1,7 +1,13 @@
 
 The release of each version of the Fermitools will be announced on the fermi-soft mailing list. Please see the [FSSC's instructions](https://fermi.gsfc.nasa.gov/ssc/library/newsletter/) on subscribing to it and other Fermi mailing lists that may be of interest. 
 
+## 2.5.3 (2026-07-31) ##
 
+An updated version (2.5.3) of the Fermitools is now available.  This update is a patch to fix a critical bug preventing the accurate generation of radial gaussian and radial disk source maps as well as patching a performance issue affecting analysis using Fermipy.
+
+### Bug Fixes
+- [Likelihood #147](https://github.com/fermi-lat/Likelihood/issues/147) resolved.  Proper handling for radial gaussian and radial disk source maps has been restored.  These cases will no longer produce empty source maps.
+- [Likelihood #148](https://github.com/fermi-lat/Likelihood/issues/148) fixed.  Code that uses in-place parameter scans when generating source maps (as opposed to deleting and re-adding sources at trial points) will now see performance improvements.
 
 ## 2.5.2 (2026-07-29) ##
 
