@@ -1,6 +1,44 @@
 
 The release of each version of the Fermitools will be announced on the fermi-soft mailing list. Please see the [FSSC's instructions](https://fermi.gsfc.nasa.gov/ssc/library/newsletter/) on subscribing to it and other Fermi mailing lists that may be of interest. 
 
+## 2.5.4 (2026-12-16) ##
+
+An updated version (2.5.4) of the Fermitools is now available.  This release includes a large number of outstanding bug fixes addressing issues identified in both internal testing and user reports.  Additional user-facing updates include compatibility with python 3.12, additional distribution via the brew package manager, and native gtlike plotting capabilities using the matplotlib library.
+
+Please note that the brew distribution method for the Fermitools is currently considered "experimental" and issues using that build with other packages may arise more frequently until the distribution is more mature.  See the Additional Notes section for more information.
+
+The Fermitools **no longer supports** installations on MacOS Intel machine (x86_64 architecture).  See the Additional Notes section for more information.
+
+**GTBURST USERS:** After updating the Fermitools, users of gtburst should run the self-updater in the software to apply the most recent patch to fix a download timeout issue identified by the gtburst development team.
+
+### Updates and Build System Improvements
+- **Fermitools is now distributed via the Brew Package Manager in addition to the Conda Package Manager**.
+- Python 3.12 is now supported.
+- The version of the Fermitools used to generate output files is now printed as a string value for the CREATOR keyword in the FITS file headers.
+- Fermitools' python interface now supports the use of pathlib.Path objects when providing paths as input.
+- NewMinuit handling has been implemented to support retrieval of the convergence status via python call in a similar way as Minuit (see [optimizers #18](https://github.com/fermi-lat/optimizers/issues/18)).
+- Additional memory and runtime tests have been implemented for Likelihood.  These will be used internally by the FSSC as part of our ongoing optimization efforts.
+- Various updates have been made to increase codebase compliance with the C++ 17 standard.
+  
+### Bug Fixes
+- [ScienceTools #102](https://github.com/fermi-lat/ScienceTools/issues/102) Calling the pyLikelihood StApp attributes directly now works as intended and no longer throws an AttributeError.
+- [ScienceTools  #103](https://github.com/fermi-lat/ScienceTools/issues/103) Error parameter serialization is now properly handled via the xml parser.
+- [ScienceTools  #107](https://github.com/fermi-lat/ScienceTools/issues/107) BinnedAnalysis no longer issues a core dump in certain cases when run on RHEL8 systems.
+- [ScienceTools #112](https://github.com/fermi-lat/ScienceTools/issues/107) Handling has been implemented to prevent continuation characters from being printed in the VALUE column of output FITS files when comment strings exceed the 80 character limit.
+- [Likelihood #133](https://github.com/fermi-lat/Likelihood/issues/133) Using the plotting=yes option when calling gtlike from the command line now works as intended on both Linux and MacOS systems.
+- [Likelihood #150](https://github.com/fermi-lat/Likelihood/issues/150) A bug causing large runtime differences in diffuse response generation between releases 2.5.1 and 2.5.3 has been patched.
+
+### Additional Notes
+#### Brew Distribution
+To install the Fermitools via the Brew Package Manager, run 
+`brew tap fermi-lat/fermitools`
+`brew install fermitools`
+If you have not added this tap before you will need to allow brew to trust the tap repository before it will allow the installation.
+If using the Fermitools with another package, such as Fermipy, it is important to make sure that the correct installation of python is being used for package installation.  To print the path of the python executable that brew has paired with Fermitools, use the command
+`"$(brew --prefix fermitools)/libexec/bin/python"`
+#### MacOS Intel machine deprecation
+The FSSC will no longer provide a version of the Fermitools compatible with MacOS Intel machines (x86_64 architecture).  This is due to the September release of MacOS 27 which no longer supports the x86_64 architecture (Intel Macs) and the greatly increased difficulty of generating, maintaining, and supporting these builds.  We will be maintaining access to older released versions of the tools that have been built for x86_64 MacOS. However, starting with Fermitools 2.5.4 we will only be releasing and supporting x86_64 architecture binaries for Linux machines as well as arm64 (Apple Silicon i.e. M1/M2/M3/etc) Macs.   
+
 ## 2.5.3 (2026-07-31) ##
 
 An updated version (2.5.3) of the Fermitools is now available.  This update is a patch to fix a critical bug preventing the accurate generation of radial gaussian and radial disk source maps as well as patching a performance issue affecting analysis using Fermipy.
